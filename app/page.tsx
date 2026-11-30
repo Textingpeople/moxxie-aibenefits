@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Bot, DollarSign, Clock, Heart, BarChart3, Zap, CheckCircle, ArrowRight, Plug, Sparkles, TrendingUp, Wallet, Send, Users, ShieldCheck, BarChart2 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import { IntegrationLogosBar } from './components/IntegrationLogos';
+import { DISCLAIMER } from './lib/siteConfig';
 
 export default function HomePage() {
   return (
@@ -47,9 +47,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Integration Logos Bar */}
-      <IntegrationLogosBar />
-
       {/* The Problem — HR Perspective */}
       <section style={{ backgroundColor: '#FFFFFF' }} className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,20 +59,20 @@ export default function HomePage() {
                 You Offer Great Benefits.<br />Your Employees Don't Use Them.
               </h2>
               <p className="text-lg mb-4" style={{ color: '#667085' }}>
-                The average employee leaves <strong style={{ color: '#1D2939' }}>$1,800+ in benefits value on the table</strong> every year. Not because they don't care — but because benefits are genuinely confusing, and HR teams can't personally advise every employee.
+                Benefits are genuinely confusing, and HR teams can't personally advise every employee.
               </p>
               <p className="text-lg mb-6" style={{ color: '#667085' }}>
                 Employees don't know how much to put in their HSA. They miss their full 401(k) match. They lose PTO at year end. They pick the wrong health plan during open enrollment. And they don't ask HR because they don't want to seem uninformed.
               </p>
               <div className="space-y-3">
                 {[
-                  { stat: '73%', label: 'of employees don\'t fully understand their benefits package' },
-                  { stat: '$1,800+', label: 'in benefits value left unclaimed per employee per year' },
-                  { stat: '60%', label: 'of employees pick the same health plan every year without comparing' },
+                  { title: 'Available 24/7', desc: 'Answers before open enrollment, not just business hours' },
+                  { title: 'Works With Your HR Platform', desc: 'No switching required' },
+                  { title: 'Private and Judgment-Free', desc: 'Ask the questions you\'d rather not ask HR' },
                 ].map((item) => (
-                  <div key={item.stat} className="flex items-center gap-4 p-3 rounded-lg" style={{ backgroundColor: '#F5F8FC', border: '1px solid #E2E8F0' }}>
-                    <span className="text-xl font-bold flex-shrink-0" style={{ color: '#245A89' }}>{item.stat}</span>
-                    <p className="text-sm" style={{ color: '#4B5563' }}>{item.label}</p>
+                  <div key={item.title} className="p-3 rounded-lg" style={{ backgroundColor: '#F5F8FC', border: '1px solid #E2E8F0' }}>
+                    <p className="text-base font-bold" style={{ color: '#245A89' }}>{item.title}</p>
+                    <p className="text-sm" style={{ color: '#4B5563' }}>{item.desc}</p>
                   </div>
                 ))}
               </div>
@@ -91,7 +88,7 @@ export default function HomePage() {
               <div className="space-y-4">
                 {[
                   { icon: <Bot size={18} style={{ color: '#245A89' }} />, bg: '#EBF4FF', title: 'Available 24/7', desc: 'Employees get answers at 10pm before open enrollment, not just during business hours.' },
-                  { icon: <ShieldCheck size={18} style={{ color: '#5C9367' }} />, bg: '#F0F9F2', title: 'Completely Unbiased', desc: 'No commissions, no upsells. Just honest guidance that helps employees make better decisions.' },
+                  { icon: <ShieldCheck size={18} style={{ color: '#5C9367' }} />, bg: '#F0F9F2', title: 'Plain-Language Answers', desc: 'Clear explanations of the benefits your employer already offers.' },
                   { icon: <Users size={18} style={{ color: '#D99A36' }} />, bg: '#FFF8EC', title: 'Scales to Every Employee', desc: 'One AI advisor for your entire workforce — from new hires to 20-year veterans.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3 p-4 rounded-xl border" style={{ borderColor: '#E2E8F0' }}>
@@ -120,7 +117,7 @@ export default function HomePage() {
             </div>
             <h2 className="text-4xl font-bold mb-4" style={{ color: '#1D2939' }}>A Personal Benefits Dashboard for Every Employee</h2>
             <p className="text-xl max-w-2xl mx-auto" style={{ color: '#667085' }}>
-              Each employee gets a personalized view of their benefits — with AI-powered alerts when they're leaving money on the table.
+              Each employee gets a personalized view of their benefits — with reminders about deadlines and options they may want to review.
             </p>
           </div>
 
@@ -131,7 +128,7 @@ export default function HomePage() {
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#D99A36' }} />
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#5C9367' }} />
               <div className="flex-1 mx-4 px-3 py-1 rounded text-xs text-center" style={{ backgroundColor: '#374151', color: '#9CA3AF' }}>
-                app.aibenefitsagent.com/dashboard
+                app.aibenefitsagent.com
               </div>
             </div>
             <div className="flex" style={{ backgroundColor: '#F5F8FC', minHeight: 480 }}>
@@ -147,7 +144,7 @@ export default function HomePage() {
                     </div>
                   ))}
                   <div className="pt-2 pb-1"><p className="px-2 text-xs font-semibold uppercase" style={{ color: '#CBD5E1', fontSize: 9 }}>Benefits</p></div>
-                  {['Health Insurance', 'HSA & FSA', 'Retirement', 'Paid Time Off'].map(item => (
+                  {['Open Enrollment', 'HSA & FSA', 'Retirement', 'Paid Time Off'].map(item => (
                     <div key={item} className="flex items-center gap-2 px-2 py-1.5 rounded-md text-xs" style={{ color: '#94A3B8' }}>
                       <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: '#E2E8F0' }} />
                       {item}
@@ -156,9 +153,9 @@ export default function HomePage() {
                 </nav>
                 <div className="px-3 py-3 border-t" style={{ borderColor: '#E2E8F0' }}>
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: '#245A89' }}>A</div>
+                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: '#245A89' }}>E</div>
                     <div>
-                      <p className="text-xs font-semibold" style={{ color: '#1D2939' }}>Alex J.</p>
+                      <p className="text-xs font-semibold" style={{ color: '#1D2939' }}>Employee</p>
                       <p className="text-xs" style={{ color: '#94A3B8', fontSize: 9 }}>Justworks</p>
                     </div>
                   </div>
@@ -167,10 +164,10 @@ export default function HomePage() {
               <div className="flex-1 p-6 overflow-hidden">
                 <div className="flex items-center justify-between mb-5">
                   <div>
-                    <h3 className="text-lg font-bold" style={{ color: '#1D2939' }}>Good afternoon, Alex.</h3>
+                    <h3 className="text-lg font-bold" style={{ color: '#1D2939' }}>Good afternoon.</h3>
                     <p className="text-xs" style={{ color: '#667085' }}>What would you like to understand about your benefits?</p>
                   </div>
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: '#245A89' }}>A</div>
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: '#245A89' }}>E</div>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-2 rounded-xl mb-5" style={{ backgroundColor: '#FFFFFF', border: '1.5px solid #E2E8F0' }}>
                   <div className="w-6 h-6 rounded-md flex items-center justify-center" style={{ backgroundColor: '#EBF4FF' }}>
@@ -184,10 +181,9 @@ export default function HomePage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   {[
-                    { label: 'Health Insurance', sub: 'HDHP — Justworks', status: 'Active', statusColor: '#5C9367', statusBg: '#F0F9F2', metric: '$340 / $1,500 deductible', pct: 23, color: '#D9535F' },
-                    { label: 'HSA Account', sub: 'HSA via Justworks', status: 'Action needed', statusColor: '#D99A36', statusBg: '#FFF8EC', metric: '$1,200 / $4,150 contributed', pct: 29, color: '#245A89' },
-                    { label: 'Retirement (401k)', sub: 'Fidelity via Justworks', status: 'Action needed', statusColor: '#D99A36', statusBg: '#FFF8EC', metric: '3% contribution · 4% match', pct: 75, color: '#5C9367' },
-                    { label: 'Paid Time Off', sub: 'Justworks PTO Policy', status: 'Expiring soon', statusColor: '#D9535F', statusBg: '#FFF0F0', metric: '14.5 days · 4.5 expiring', pct: 60, color: '#D99A36' },
+                    { label: 'HSA Account', sub: 'HSA via Justworks', status: 'Action needed', statusColor: '#D99A36', statusBg: '#FFF8EC', metric: 'Contribution limit guidance', pct: null as number | null, color: '#245A89' },
+                    { label: 'Retirement (401k)', sub: 'Fidelity via Justworks', status: 'Action needed', statusColor: '#D99A36', statusBg: '#FFF8EC', metric: 'Match details available', pct: null as number | null, color: '#5C9367' },
+                    { label: 'Paid Time Off', sub: 'Justworks PTO Policy', status: 'Expiring soon', statusColor: '#D9535F', statusBg: '#FFF0F0', metric: '14.5 days · 4.5 expiring', pct: 60 as number | null, color: '#D99A36' },
                   ].map((card) => (
                     <div key={card.label} className="rounded-xl p-3" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0' }}>
                       <div className="flex items-center justify-between mb-2">
@@ -198,9 +194,11 @@ export default function HomePage() {
                         <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ backgroundColor: card.statusBg, color: card.statusColor, fontSize: 9 }}>{card.status}</span>
                       </div>
                       <p style={{ color: '#667085', fontSize: 10 }} className="mb-1.5">{card.metric}</p>
-                      <div className="w-full h-1 rounded-full" style={{ backgroundColor: '#F1F5F9' }}>
-                        <div className="h-1 rounded-full" style={{ width: `${card.pct}%`, backgroundColor: card.color }} />
-                      </div>
+                      {card.pct !== null && (
+                        <div className="w-full h-1 rounded-full" style={{ backgroundColor: '#F1F5F9' }}>
+                          <div className="h-1 rounded-full" style={{ width: `${card.pct}%`, backgroundColor: card.color }} />
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -211,8 +209,8 @@ export default function HomePage() {
                   </div>
                   <div className="space-y-2">
                     {[
-                      { title: 'Capture Your Full 401(k) Match', desc: 'You\'re leaving $1,440/year on the table', priority: 'High priority' },
-                      { title: 'Max Your HSA Contribution', desc: 'Save ~$1,180 more in taxes this year', priority: 'High priority' },
+                      { title: 'Review Your 401(k) Match', desc: 'See how your contribution compares to your employer match', priority: 'High priority' },
+                      { title: 'Check Your HSA Contribution', desc: 'See this year\'s contribution limit and deadline', priority: 'High priority' },
                     ].map((rec) => (
                       <div key={rec.title} className="flex items-center gap-3 px-3 py-2 rounded-lg" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0' }}>
                         <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#EBF4FF' }}>
@@ -254,7 +252,7 @@ export default function HomePage() {
                   '"Am I getting the full 401(k) match from my employer?"',
                   '"How many PTO days do I have left and when do they expire?"',
                   '"Should I choose the PPO or HDHP during open enrollment?"',
-                  '"What does my health plan actually cover for this procedure?"',
+                  '"When is the open enrollment deadline?"',
                 ].map((q, i) => (
                   <div key={i} className="flex items-center gap-3 p-3 rounded-lg" style={{ backgroundColor: '#F5F8FC', border: '1px solid #E2E8F0' }}>
                     <span className="text-sm">💬</span>
@@ -269,7 +267,7 @@ export default function HomePage() {
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#D99A36' }} />
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#5C9367' }} />
                 <div className="flex-1 mx-3 px-3 py-0.5 rounded text-xs text-center" style={{ backgroundColor: '#374151', color: '#9CA3AF' }}>
-                  app.aibenefitsagent.com/assistant
+                  app.aibenefitsagent.com
                 </div>
               </div>
               <div className="px-4 py-3 flex items-center gap-2" style={{ backgroundColor: '#245A89' }}>
@@ -288,23 +286,7 @@ export default function HomePage() {
                     <Bot size={14} className="text-white" />
                   </div>
                   <div className="px-3 py-2 rounded-2xl rounded-tl-sm text-sm max-w-xs" style={{ backgroundColor: '#F5F8FC', color: '#1D2939', border: '1px solid #E2E8F0' }}>
-                    Not quite! You're contributing 3% but your employer matches up to 4%. You're leaving <strong>$1,440/year</strong> on the table.
-                  </div>
-                </div>
-                <div className="rounded-xl overflow-hidden border ml-9" style={{ borderColor: '#E2E8F0' }}>
-                  <div className="px-3 py-2 flex items-center gap-2" style={{ backgroundColor: '#F0F9F2' }}>
-                    <TrendingUp size={12} style={{ color: '#5C9367' }} />
-                    <span className="text-xs font-semibold" style={{ color: '#5C9367' }}>Your 401(k) Overview</span>
-                    <span className="ml-auto text-xs" style={{ color: '#94A3B8' }}>via Justworks</span>
-                  </div>
-                  <div className="px-3 py-2 grid grid-cols-2 gap-2" style={{ backgroundColor: '#FFFFFF' }}>
-                    <div><p className="text-xs" style={{ color: '#94A3B8' }}>Your Rate</p><p className="text-sm font-bold" style={{ color: '#D99A36' }}>3%</p></div>
-                    <div><p className="text-xs" style={{ color: '#94A3B8' }}>Match Rate</p><p className="text-sm font-bold" style={{ color: '#1D2939' }}>4%</p></div>
-                    <div><p className="text-xs" style={{ color: '#94A3B8' }}>Missed Match</p><p className="text-sm font-bold" style={{ color: '#D9535F' }}>$1,440/yr</p></div>
-                    <div><p className="text-xs" style={{ color: '#94A3B8' }}>Vesting</p><p className="text-sm font-bold" style={{ color: '#5C9367' }}>60%</p></div>
-                  </div>
-                  <div className="px-3 py-2" style={{ backgroundColor: '#EBF4FF' }}>
-                    <p className="text-xs" style={{ color: '#245A89' }}>💡 Increasing to 4% costs ~$55/paycheck but earns $120 in match — a 118% instant return.</p>
+                    Your employer offers a match. Here's how your current contribution rate compares and where to update it in your HR platform.
                   </div>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-2 rounded-xl mt-2" style={{ border: '1.5px solid #E2E8F0' }}>
@@ -330,12 +312,12 @@ export default function HomePage() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: Wallet, title: 'HSA & FSA Guidance', desc: 'Employees learn how much to contribute, what\'s eligible, and how to invest their HSA for tax-free growth.', features: ['Contribution limit guidance', 'Eligible expense lookup', 'Investment strategy advice', 'Tax savings calculator'], bg: '#F0F9F2', color: '#5C9367' },
-              { icon: BarChart3, title: '401(k) Optimization', desc: 'Every employee captures their full employer match and understands their vesting schedule and fund options.', features: ['Employer match maximization', 'Vesting schedule tracker', 'Contribution rate optimizer', 'Fund allocation guidance'], bg: '#EBF4FF', color: '#245A89' },
+              { icon: Wallet, title: 'HSA & FSA Guidance', desc: 'Employees learn how much they can contribute and what expenses are eligible.', features: ['Contribution limit guidance', 'Eligible expense lookup'], bg: '#F0F9F2', color: '#5C9367' },
+              { icon: BarChart3, title: '401(k) Optimization', desc: 'Employees understand their employer match and vesting schedule.', features: ['Employer match maximization', 'Vesting schedule tracker', 'Contribution rate optimizer'], bg: '#EBF4FF', color: '#245A89' },
               { icon: Clock, title: 'PTO & Leave Navigation', desc: 'Employees know their exact balance, accrual rate, and expiration dates — reducing year-end PTO scrambles.', features: ['Real-time PTO balance', 'Accrual & expiration alerts', 'Policy plain-language explainer', 'FMLA & leave guidance'], bg: '#FFF8EC', color: '#D99A36' },
-              { icon: Heart, title: 'Open Enrollment Support', desc: 'Employees make informed health plan decisions based on their actual usage — reducing costly plan mismatches.', features: ['PPO vs HDHP comparison', 'Open enrollment decision guide', 'Coverage explained in plain English', 'Deductible & OOP tracker'], bg: '#FFF0F0', color: '#D9535F' },
+              { icon: Heart, title: 'Open Enrollment Support', desc: 'Employees compare plan options in plain language before the enrollment deadline.', features: ['PPO vs HDHP comparison', 'Open enrollment decision guide', 'Coverage explained in plain English', 'Enrollment deadline reminders'], bg: '#FFF0F0', color: '#D9535F' },
               { icon: Plug, title: 'Works With Your Stack', desc: 'No new HR platform needed. AI Benefits Agent connects to what you already use in minutes.', features: ['Justworks, Gusto, ADP, Rippling', 'BambooHR, Workday, Paychex', 'TriNet, Namely, Zenefits', 'More added regularly'], bg: '#EDE9FE', color: '#7C3AED' },
-              { icon: Bot, title: 'Reduces HR Ticket Volume', desc: 'Employees get instant answers to common benefits questions — freeing your HR team for higher-value work.', features: ['24/7 availability for employees', 'Personalized to each employee\'s plan', 'No salespeople or upsells', 'Completely unbiased guidance'], bg: '#EBF4FF', color: '#347BB6' },
+              { icon: Bot, title: 'Reduces HR Ticket Volume', desc: 'Employees get instant answers to common benefits questions — freeing your HR team for higher-value work.', features: ['24/7 availability for employees', 'Personalized to each employee\'s plan', 'Plain-language explanations', 'Consistent answers for every employee'], bg: '#EBF4FF', color: '#347BB6' },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -431,13 +413,13 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8 text-center">
             {[
-              { value: '$1,800+', label: 'Average benefits value left unclaimed per employee per year' },
-              { value: '73%', label: 'Of employees don\'t fully understand their benefits package' },
-              { value: '8+', label: 'HR platforms supported with more added every month' },
-              { value: '4.9★', label: 'Average employee rating across all platforms' },
+              { value: 'Plain Language', label: 'Benefits explained without jargon' },
+              { value: 'Your HR Platform', label: 'Works with the HR platform you already use' },
+              { value: 'Always Available', label: 'Answers whenever employees have questions' },
+              { value: 'Judgment-Free', label: 'A private place to ask any benefits question' },
             ].map((stat) => (
               <div key={stat.value}>
-                <p className="text-4xl font-bold mb-2" style={{ color: '#245A89' }}>{stat.value}</p>
+                <p className="text-2xl font-bold mb-2" style={{ color: '#245A89' }}>{stat.value}</p>
                 <p className="text-sm" style={{ color: '#667085' }}>{stat.label}</p>
               </div>
             ))}
@@ -454,7 +436,7 @@ export default function HomePage() {
               Help Your Employees Get More From Their Benefits
             </h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.9)' }}>
-              You've invested in great benefits. AI Benefits Agent makes sure your employees actually use them — maximizing HSA contributions, capturing 401(k) matches, and navigating open enrollment with confidence.
+              You offer great benefits. AI Benefits Agent helps your employees understand and use them — HSA, 401(k), PTO, and open enrollment, explained in plain language.
             </p>
             <div className="flex justify-center gap-4 flex-wrap">
               <Link
@@ -476,6 +458,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <p className="text-xs text-center max-w-4xl mx-auto px-4 py-6" style={{ color: '#6B7280' }}>{DISCLAIMER}</p>
 
       <Footer />
     </div>

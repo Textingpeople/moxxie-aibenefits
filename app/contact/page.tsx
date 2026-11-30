@@ -2,15 +2,15 @@
 
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, Building } from 'lucide-react';
 import { useState } from 'react';
+import { LEGAL_NAME, ADDRESS_LINE1, ADDRESS_LINE2, ADDRESS_COUNTRY, PHONE, PHONE_TEL, SUPPORT_EMAIL, NO_SHARING } from '../lib/siteConfig';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
-    phone: '',
     subject: '',
     message: '',
   });
@@ -52,6 +52,17 @@ export default function ContactPage() {
           <div className="space-y-6">
             <h2 className="text-2xl font-bold" style={{ color: '#1F2937' }}>Get in Touch</h2>
 
+            {/* Company */}
+            <div className="rounded-xl p-5 border flex items-start gap-4" style={{ backgroundColor: '#F5F7FA', borderColor: '#E5E7EB' }}>
+              <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#DBEAFE' }}>
+                <Building className="w-5 h-5" style={{ color: '#1F4E79' }} />
+              </div>
+              <div>
+                <h3 className="font-semibold mb-1" style={{ color: '#1F2937' }}>Company</h3>
+                <p style={{ color: '#6B7280' }}>{LEGAL_NAME}</p>
+              </div>
+            </div>
+
             {/* Address */}
             <div className="rounded-xl p-5 border flex items-start gap-4" style={{ backgroundColor: '#F5F7FA', borderColor: '#E5E7EB' }}>
               <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#DBEAFE' }}>
@@ -60,9 +71,9 @@ export default function ContactPage() {
               <div>
                 <h3 className="font-semibold mb-1" style={{ color: '#1F2937' }}>Our Address</h3>
                 <p style={{ color: '#6B7280' }}>
-                  1401 Pennsylvania Ave, Suite 105<br />
-                  Wilmington, Delaware 19806<br />
-                  United States of America
+                  {ADDRESS_LINE1}<br />
+                  {ADDRESS_LINE2}<br />
+                  {ADDRESS_COUNTRY}
                 </p>
               </div>
             </div>
@@ -74,8 +85,8 @@ export default function ContactPage() {
               </div>
               <div>
                 <h3 className="font-semibold mb-1" style={{ color: '#1F2937' }}>Support Number</h3>
-                <a href="tel:+13022080220" className="font-medium hover:opacity-80" style={{ color: '#2F6FA3' }}>
-                  (302) 208-0220
+                <a href={`tel:${PHONE_TEL}`} className="font-medium hover:opacity-80" style={{ color: '#2F6FA3' }}>
+                  {PHONE}
                 </a>
                 <p className="mt-1 text-sm" style={{ color: '#6B7280' }}>Monday – Friday, 9 AM – 5 PM ET</p>
               </div>
@@ -88,8 +99,8 @@ export default function ContactPage() {
               </div>
               <div>
                 <h3 className="font-semibold mb-1" style={{ color: '#1F2937' }}>Email Support</h3>
-                <a href="mailto:support@aibenefitsagent.com" className="font-medium hover:opacity-80" style={{ color: '#2F6FA3' }}>
-                  support@aibenefitsagent.com
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium hover:opacity-80" style={{ color: '#2F6FA3' }}>
+                  {SUPPORT_EMAIL}
                 </a>
               </div>
             </div>
@@ -165,21 +176,6 @@ export default function ContactPage() {
 
                 <div>
                   <label className="block text-sm font-medium mb-1" style={{ color: '#374151' }}>
-                    Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="(555) 000-0000"
-                    className="w-full px-4 py-2.5 rounded-lg border text-sm focus:outline-none focus:ring-2"
-                    style={{ borderColor: '#D1D5DB', color: '#1F2937' }}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-1" style={{ color: '#374151' }}>
                     Subject <span style={{ color: '#EF4444' }}>*</span>
                   </label>
                   <select
@@ -224,6 +220,8 @@ export default function ContactPage() {
                 >
                   {loading ? 'Sending...' : 'Send Message'}
                 </button>
+
+                <p className="text-sm" style={{ color: '#6B7280' }}>{NO_SHARING}</p>
               </form>
             )}
           </div>

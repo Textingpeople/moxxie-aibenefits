@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BRAND_NAME, LEGAL_NAME, ADDRESS_LINE1, ADDRESS_LINE2, PHONE, PHONE_TEL, SUPPORT_EMAIL } from '../lib/siteConfig';
 
 export default function Footer() {
   return (
@@ -7,9 +8,9 @@ export default function Footer() {
         <div className="grid md:grid-cols-5 gap-8 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <h3 className="text-xl font-bold mb-3">AI Benefits Agent</h3>
+            <h3 className="text-xl font-bold mb-3">{BRAND_NAME}</h3>
             <p className="mb-4 text-sm leading-relaxed" style={{ color: '#9CA3AF' }}>
-              The AI-powered platform for payroll, benefits administration, time tracking, and HR compliance. Built for modern businesses.
+              AI Benefits Agent gives every employee a personal AI benefits assistant that works with your existing HR platform.
             </p>
             <div className="flex items-center gap-4 mt-4">
               <a
@@ -45,12 +46,9 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-white">Product</h4>
             <ul className="space-y-2">
-              <li><Link href="/product" style={{ color: '#9CA3AF' }} className="hover:text-white text-sm transition-colors">Features</Link></li>
+              <li><Link href="/product" style={{ color: '#9CA3AF' }} className="hover:text-white text-sm transition-colors">Product</Link></li>
               <li><Link href="/pricing" style={{ color: '#9CA3AF' }} className="hover:text-white text-sm transition-colors">Pricing</Link></li>
-              <li><Link href="/signup" style={{ color: '#9CA3AF' }} className="hover:text-white text-sm transition-colors">Payroll</Link></li>
-              <li><Link href="/signup" style={{ color: '#9CA3AF' }} className="hover:text-white text-sm transition-colors">Benefits Admin</Link></li>
-              <li><Link href="/signup" style={{ color: '#9CA3AF' }} className="hover:text-white text-sm transition-colors">Time Tracking</Link></li>
-              <li><Link href="/signup" style={{ color: '#9CA3AF' }} className="hover:text-white text-sm transition-colors">HR & Compliance</Link></li>
+              <li><Link href="/signup" style={{ color: '#9CA3AF' }} className="hover:text-white text-sm transition-colors">Get Started</Link></li>
             </ul>
           </div>
 
@@ -74,24 +72,26 @@ export default function Footer() {
             </ul>
             <h4 className="font-semibold mb-3 text-white">Contact</h4>
             <ul className="space-y-1">
+              <li className="text-sm" style={{ color: '#9CA3AF' }}>{LEGAL_NAME}</li>
+              <li className="text-sm" style={{ color: '#9CA3AF' }}>{ADDRESS_LINE1}</li>
+              <li className="text-sm" style={{ color: '#9CA3AF' }}>{ADDRESS_LINE2}</li>
               <li>
-                <a href="mailto:support@aibenefitsagent.com" className="hover:text-white text-sm transition-colors" style={{ color: '#9CA3AF' }}>
-                  support@aibenefitsagent.com
+                <a href={`tel:${PHONE_TEL}`} className="hover:text-white text-sm transition-colors" style={{ color: '#9CA3AF' }}>
+                  {PHONE}
                 </a>
               </li>
               <li>
-                <a href="tel:+13022080220" className="hover:text-white text-sm transition-colors" style={{ color: '#9CA3AF' }}>
-                  (302) 208-0220
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white text-sm transition-colors" style={{ color: '#9CA3AF' }}>
+                  {SUPPORT_EMAIL}
                 </a>
               </li>
-              <li className="text-sm" style={{ color: '#9CA3AF' }}>Wilmington, DE 19806</li>
             </ul>
           </div>
         </div>
 
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4" style={{ borderTop: '1px solid #1F2937' }}>
-          <p className="text-sm" style={{ color: '#6B7280' }}>&copy; 2026 AI Benefits Agent. All rights reserved.</p>
-          <p className="text-sm" style={{ color: '#6B7280' }}>Payroll · Benefits · Time Tracking · HR Compliance</p>
+          <p className="text-sm" style={{ color: '#6B7280' }}>&copy; 2026 {LEGAL_NAME}. All rights reserved.</p>
+          <p className="text-sm" style={{ color: '#6B7280' }}>AI Benefits Education for Employees</p>
         </div>
       </div>
     </footer>

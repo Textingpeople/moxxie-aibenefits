@@ -39,13 +39,9 @@ export default function PricingPage() {
               <div className="space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: '#9CA3AF' }}>What's included</p>
                 {[
-                  'Payroll (up to 10 employees)',
-                  'Direct deposit',
-                  'Federal & state tax filing',
-                  'Basic benefits administration',
-                  'Time off tracking',
-                  'Employee self-service portal',
-                  'Standard reporting',
+                  'AI benefits assistant for every employee',
+                  'HSA, 401(k) & PTO explanations',
+                  'Connects to 1 HR platform',
                   'Email support',
                 ].map(f => (
                   <div key={f} className="flex items-center gap-2 text-sm" style={{ color: '#4B5563' }}>
@@ -74,16 +70,10 @@ export default function PricingPage() {
               <div className="space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'rgba(255,255,255,0.5)' }}>Everything in Starter, plus</p>
                 {[
-                  'Unlimited employees',
-                  'Full benefits administration',
-                  'Health, dental & vision plans',
-                  '401(k) & retirement plans',
-                  'Time tracking & scheduling',
-                  'HR compliance monitoring',
-                  'Digital onboarding & I-9s',
-                  'AI assistant & smart reporting',
-                  'Multi-state payroll',
-                  'Priority phone & email support',
+                  'Open enrollment reminders',
+                  'Admin dashboard',
+                  'Multiple HR platform connections',
+                  'Priority support',
                 ].map(f => (
                   <div key={f} className="flex items-center gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.9)' }}>
                     <CheckCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#93C5FD' }} />
@@ -107,14 +97,10 @@ export default function PricingPage() {
               <div className="space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: '#9CA3AF' }}>Everything in Professional, plus</p>
                 {[
-                  'Dedicated account manager',
-                  'Custom integrations & API access',
-                  'Advanced analytics & BI exports',
-                  'Custom workflows & approvals',
-                  'SSO & advanced security',
+                  'SSO',
+                  'Custom onboarding',
+                  'Dedicated success manager',
                   'SLA guarantee (99.9% uptime)',
-                  'White-glove onboarding',
-                  'Quarterly business reviews',
                 ].map(f => (
                   <div key={f} className="flex items-center gap-2 text-sm" style={{ color: '#4B5563' }}>
                     <CheckCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#5E8F5E' }} />
@@ -143,22 +129,13 @@ export default function PricingPage() {
               </thead>
               <tbody>
                 {[
-                  { feature: 'Payroll processing', starter: '✓', pro: '✓', enterprise: '✓' },
-                  { feature: 'Direct deposit', starter: '✓', pro: '✓', enterprise: '✓' },
-                  { feature: 'Tax filing (federal & state)', starter: '✓', pro: '✓', enterprise: '✓' },
-                  { feature: 'Employee count', starter: 'Up to 10', pro: 'Unlimited', enterprise: 'Unlimited' },
-                  { feature: 'Benefits administration', starter: 'Basic', pro: 'Full', enterprise: 'Full + Custom' },
-                  { feature: 'Health, dental & vision', starter: '—', pro: '✓', enterprise: '✓' },
-                  { feature: '401(k) & retirement', starter: '—', pro: '✓', enterprise: '✓' },
-                  { feature: 'Time tracking', starter: '—', pro: '✓', enterprise: '✓' },
-                  { feature: 'Time off management', starter: '✓', pro: '✓', enterprise: '✓' },
-                  { feature: 'HR compliance monitoring', starter: '—', pro: '✓', enterprise: '✓' },
-                  { feature: 'Digital onboarding', starter: '—', pro: '✓', enterprise: '✓' },
-                  { feature: 'AI assistant', starter: '—', pro: '✓', enterprise: '✓' },
-                  { feature: 'Multi-state payroll', starter: '—', pro: '✓', enterprise: '✓' },
-                  { feature: 'Custom integrations', starter: '—', pro: '—', enterprise: '✓' },
-                  { feature: 'Dedicated account manager', starter: '—', pro: '—', enterprise: '✓' },
-                  { feature: 'SLA guarantee', starter: '—', pro: '—', enterprise: '✓' },
+                  { feature: 'AI benefits assistant', starter: '✓', pro: '✓', enterprise: '✓' },
+                  { feature: 'HSA / 401(k) / PTO explanations', starter: '✓', pro: '✓', enterprise: '✓' },
+                  { feature: 'Open enrollment reminders', starter: '—', pro: '✓', enterprise: '✓' },
+                  { feature: 'Admin dashboard', starter: '—', pro: '✓', enterprise: '✓' },
+                  { feature: 'HR platform connections', starter: '1', pro: 'Multiple', enterprise: 'Multiple' },
+                  { feature: 'SSO', starter: '—', pro: '—', enterprise: '✓' },
+                  { feature: 'Dedicated success manager', starter: '—', pro: '—', enterprise: '✓' },
                   { feature: 'Support', starter: 'Email', pro: 'Priority', enterprise: 'Dedicated' },
                 ].map((row, i) => (
                   <tr key={row.feature} style={{ borderBottom: '1px solid #F3F4F6', backgroundColor: i % 2 === 0 ? '#FFFFFF' : '#F8FAFC' }}>
@@ -182,10 +159,9 @@ export default function PricingPage() {
             {[
               { q: 'Is there really no credit card required for the trial?', a: 'Correct. You can start your 30-day free trial with just your email address. No credit card needed until you decide to continue.' },
               { q: 'Can I change plans at any time?', a: 'Yes. You can upgrade, downgrade, or cancel your plan at any time. Changes take effect at the start of your next billing cycle.' },
-              { q: 'What counts as an "employee" for billing?', a: 'Any active employee on your payroll counts. Contractors paid via 1099 are billed separately at a flat rate per payment run.' },
-              { q: 'Do you handle multi-state payroll?', a: 'Yes, on the Professional and Enterprise plans. We handle payroll tax calculations and filings for all 50 states.' },
-              { q: 'Is my data secure?', a: 'Absolutely. We use bank-level 256-bit encryption, SOC 2 Type II compliance, and regular security audits to protect your data.' },
-              { q: 'Can I migrate from my current payroll provider?', a: 'Yes. Our team provides free migration assistance for all plans. We\'ll import your employee data, payroll history, and benefits information.' },
+              { q: 'What counts as an "employee" for billing?', a: 'Any active employee with access to AI Benefits Agent counts toward billing.' },
+              { q: 'Is my data secure?', a: 'We use industry-standard encryption and access controls to protect your data.' },
+              { q: 'Do I need to switch HR platforms?', a: 'No. AI Benefits Agent connects to the HR platform you already use.' },
             ].map((faq, i) => (
               <div key={i} className="p-6 rounded-xl border" style={{ borderColor: '#E5E7EB' }}>
                 <h3 className="font-bold mb-2" style={{ color: '#1F2937' }}>{faq.q}</h3>

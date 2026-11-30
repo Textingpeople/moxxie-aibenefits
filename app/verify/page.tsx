@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { useState, useEffect, Suspense } from 'react';
 import Image from 'next/image';
 import { CheckCircle } from 'lucide-react';
+import { BRAND_NAME } from '../lib/siteConfig';
 
 function VerifyPageContent() {
   const searchParams = useSearchParams();
@@ -96,7 +97,7 @@ function VerifyPageContent() {
 
         {/* Footer */}
         <p className="text-xs text-gray-400 text-center mt-6">
-          Secured by AI benefits
+          Secured by {BRAND_NAME}
         </p>
       </div>
     </div>

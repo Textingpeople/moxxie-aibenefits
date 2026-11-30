@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "AI Benefits Agent - Give Your Employees an AI Benefits Advisor",
-  description: "AI Benefits Agent connects to your existing HR platform and gives every employee a personal AI advisor that helps them maximize their HSA, 401(k), PTO, and health coverage.",
+  description: "AI Benefits Agent connects to your existing HR platform and gives every employee a personal AI assistant that explains their HSA, 401(k), PTO, and open enrollment options in plain language.",
   icons: {
     icon: '/favicon.png',
     apple: '/favicon.png',

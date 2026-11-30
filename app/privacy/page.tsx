@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import SampleMessages from '../components/SampleMessages';
+import { LEGAL_NAME, ADDRESS_LINE1, ADDRESS_LINE2, ADDRESS_COUNTRY, PHONE, PHONE_TEL, SUPPORT_EMAIL, SITE_URL, NO_SHARING, PROVIDER_LINE } from '../lib/siteConfig';
 
 export default function PrivacyPage() {
   return (
@@ -68,7 +70,7 @@ export default function PrivacyPage() {
           <p className="mb-4" style={{ color: '#6B7280' }}>We use the information we collect to:</p>
           <ul className="list-disc pl-6 mb-6 space-y-2" style={{ color: '#6B7280' }}>
             <li>Provide and maintain our AI-powered benefits education service</li>
-            <li>Deliver personalized, unbiased benefits guidance through our AI agent</li>
+            <li>Deliver personalized benefits education through our AI agent</li>
             <li>Send transactional account notification SMS messages (if opted in)</li>
             <li>Send customer care SMS messages to assist with your inquiries (if opted in)</li>
             <li>Respond to your questions and support requests</li>
@@ -83,7 +85,7 @@ export default function PrivacyPage() {
 
           <h3 className="text-xl font-semibold mt-6 mb-3" style={{ color: '#1F2937' }}>4.1 Service Providers</h3>
           <p className="mb-6" style={{ color: '#6B7280' }}>
-            Third-party vendors who perform services on our behalf, such as hosting, analytics, SMS delivery, and customer support. These providers are contractually obligated to protect your information and may not use it for their own marketing purposes.
+            Third-party vendors who perform services on our behalf, such as hosting, analytics, SMS delivery, and customer support. These providers are contractually obligated to protect your information and may not use it for their own marketing purposes. {PROVIDER_LINE}
           </p>
 
           <h3 className="text-xl font-semibold mt-6 mb-3" style={{ color: '#1F2937' }}>4.2 Business Transfers</h3>
@@ -101,6 +103,8 @@ export default function PrivacyPage() {
             We may share your information for any other purpose with your explicit prior consent.
           </p>
 
+          <p className="mb-6" style={{ color: '#6B7280' }}>{NO_SHARING}</p>
+
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>5. SMS Messaging Program Details</h2>
           <p className="mb-4" style={{ color: '#6B7280' }}>
             AI Benefits Agent operates two separate SMS messaging programs. By opting in to either program on our signup form, you agree to the following terms:
@@ -114,6 +118,8 @@ export default function PrivacyPage() {
             <li>Message and data rates may apply. Message frequency varies by program and user activity.</li>
             <li>Carriers are not liable for delayed or undelivered messages.</li>
           </ul>
+
+          <SampleMessages />
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>6. Data Security</h2>
           <p className="mb-6" style={{ color: '#6B7280' }}>
@@ -175,9 +181,16 @@ export default function PrivacyPage() {
             If you have any questions about this Privacy Policy or our privacy practices, please contact us:
           </p>
           <div className="rounded-lg p-6 mb-8" style={{ backgroundColor: '#F5F7FA', border: '1px solid #E5E7EB' }}>
+            <p className="mb-2" style={{ color: '#6B7280' }}><strong>{LEGAL_NAME}</strong></p>
+            <p className="mb-2" style={{ color: '#6B7280' }}>
+              {ADDRESS_LINE1}<br />
+              {ADDRESS_LINE2}<br />
+              {ADDRESS_COUNTRY}
+            </p>
+            <p className="mb-2" style={{ color: '#6B7280' }}><strong>Phone:</strong> <a href={`tel:${PHONE_TEL}`} className="font-medium" style={{ color: '#2F8FCB' }}>{PHONE}</a></p>
             <p className="mb-2" style={{ color: '#6B7280' }}><strong>Privacy Inquiries:</strong> <a href="mailto:privacy@aibenefitsagent.com" className="font-medium" style={{ color: '#2F8FCB' }}>privacy@aibenefitsagent.com</a></p>
-            <p className="mb-2" style={{ color: '#6B7280' }}><strong>General Support:</strong> <a href="mailto:support@aibenefitsagent.com" className="font-medium" style={{ color: '#2F8FCB' }}>support@aibenefitsagent.com</a></p>
-            <p style={{ color: '#6B7280' }}><strong>Website:</strong> <a href="/" className="font-medium" style={{ color: '#2F8FCB' }}>https://aibenefitsagent.com</a></p>
+            <p className="mb-2" style={{ color: '#6B7280' }}><strong>General Support:</strong> <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium" style={{ color: '#2F8FCB' }}>{SUPPORT_EMAIL}</a></p>
+            <p style={{ color: '#6B7280' }}><strong>Website:</strong> <a href="/" className="font-medium" style={{ color: '#2F8FCB' }}>{SITE_URL}</a></p>
           </div>
 
         </div>

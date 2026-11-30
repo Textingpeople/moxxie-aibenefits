@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Bot, DollarSign, Clock, Heart, BarChart3, ShieldCheck, Zap, CheckCircle, ArrowRight, Plug, Bell, TrendingUp, Wallet, Sparkles, Send } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { IntegrationLogosBar } from '../components/IntegrationLogos';
+import { DISCLAIMER } from '../lib/siteConfig';
 
 export default function ProductPage() {
   return (
@@ -34,9 +34,6 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* Integration Logos Bar */}
-      <IntegrationLogosBar />
-
       {/* Platform Preview — Dashboard */}
       <section style={{ backgroundColor: '#F5F8FC' }} className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,11 +55,11 @@ export default function ProductPage() {
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#D99A36' }} />
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#5C9367' }} />
               <div className="flex-1 mx-4 px-3 py-1 rounded text-xs text-center" style={{ backgroundColor: '#374151', color: '#9CA3AF' }}>
-                app.aibenefitsagent.com/dashboard
+                app.aibenefitsagent.com
               </div>
             </div>
             <div className="flex" style={{ backgroundColor: '#F5F8FC', minHeight: 480 }}>
-              {/* Sidebar */}
+              {/* Side navigation */}
               <div className="w-48 flex-shrink-0 flex flex-col" style={{ backgroundColor: '#FFFFFF', borderRight: '1px solid #E2E8F0' }}>
                 <div className="px-3 py-3 border-b" style={{ borderColor: '#E2E8F0' }}>
                   <div className="text-xs font-bold" style={{ color: '#245A89' }}>AI Benefits</div>
@@ -86,7 +83,7 @@ export default function ProductPage() {
                   <div className="pt-2 pb-1">
                     <p className="px-2 text-xs font-semibold uppercase" style={{ color: '#CBD5E1', fontSize: 9 }}>Benefits</p>
                   </div>
-                  {['Health Insurance', 'HSA & FSA', 'Retirement', 'Paid Time Off'].map(item => (
+                  {['Open Enrollment', 'HSA & FSA', 'Retirement', 'Paid Time Off'].map(item => (
                     <div key={item} className="flex items-center gap-2 px-2 py-1.5 rounded-md text-xs" style={{ color: '#94A3B8' }}>
                       <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: '#E2E8F0' }} />
                       {item}
@@ -95,9 +92,9 @@ export default function ProductPage() {
                 </nav>
                 <div className="px-3 py-3 border-t" style={{ borderColor: '#E2E8F0' }}>
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: '#245A89' }}>A</div>
+                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: '#245A89' }}>E</div>
                     <div>
-                      <p className="text-xs font-semibold" style={{ color: '#1D2939' }}>Alex J.</p>
+                      <p className="text-xs font-semibold" style={{ color: '#1D2939' }}>Employee</p>
                       <p className="text-xs" style={{ color: '#94A3B8', fontSize: 9 }}>Justworks</p>
                     </div>
                   </div>
@@ -107,10 +104,10 @@ export default function ProductPage() {
               <div className="flex-1 p-6 overflow-hidden">
                 <div className="flex items-center justify-between mb-5">
                   <div>
-                    <h3 className="text-lg font-bold" style={{ color: '#1D2939' }}>Good afternoon, Alex.</h3>
+                    <h3 className="text-lg font-bold" style={{ color: '#1D2939' }}>Good afternoon.</h3>
                     <p className="text-xs" style={{ color: '#667085' }}>What would you like to understand about your benefits?</p>
                   </div>
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: '#245A89' }}>A</div>
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: '#245A89' }}>E</div>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-2 rounded-xl mb-5" style={{ backgroundColor: '#FFFFFF', border: '1.5px solid #E2E8F0' }}>
                   <div className="w-6 h-6 rounded-md flex items-center justify-center" style={{ backgroundColor: '#EBF4FF' }}>
@@ -124,10 +121,9 @@ export default function ProductPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   {[
-                    { label: 'Health Insurance', sub: 'HDHP — Justworks', status: 'Active', statusColor: '#5C9367', statusBg: '#F0F9F2', metric: '$340 / $1,500 deductible', pct: 23, color: '#D9535F' },
-                    { label: 'HSA Account', sub: 'HSA via Justworks', status: 'Action needed', statusColor: '#D99A36', statusBg: '#FFF8EC', metric: '$1,200 / $4,150 contributed', pct: 29, color: '#245A89' },
-                    { label: 'Retirement (401k)', sub: 'Fidelity via Justworks', status: 'Action needed', statusColor: '#D99A36', statusBg: '#FFF8EC', metric: '3% contribution · 4% match', pct: 75, color: '#5C9367' },
-                    { label: 'Paid Time Off', sub: 'Justworks PTO Policy', status: 'Expiring soon', statusColor: '#D9535F', statusBg: '#FFF0F0', metric: '14.5 days · 4.5 expiring', pct: 60, color: '#D99A36' },
+                    { label: 'HSA Account', sub: 'HSA via Justworks', status: 'Action needed', statusColor: '#D99A36', statusBg: '#FFF8EC', metric: 'Contribution limit guidance', pct: null as number | null, color: '#245A89' },
+                    { label: 'Retirement (401k)', sub: 'Fidelity via Justworks', status: 'Action needed', statusColor: '#D99A36', statusBg: '#FFF8EC', metric: 'Match details available', pct: null as number | null, color: '#5C9367' },
+                    { label: 'Paid Time Off', sub: 'Justworks PTO Policy', status: 'Expiring soon', statusColor: '#D9535F', statusBg: '#FFF0F0', metric: '14.5 days · 4.5 expiring', pct: 60 as number | null, color: '#D99A36' },
                   ].map((card) => (
                     <div key={card.label} className="rounded-xl p-3" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0' }}>
                       <div className="flex items-center justify-between mb-2">
@@ -138,9 +134,11 @@ export default function ProductPage() {
                         <span className="text-xs px-1.5 py-0.5 rounded-full" style={{ backgroundColor: card.statusBg, color: card.statusColor, fontSize: 9 }}>{card.status}</span>
                       </div>
                       <p style={{ color: '#667085', fontSize: 10 }} className="mb-1.5">{card.metric}</p>
-                      <div className="w-full h-1 rounded-full" style={{ backgroundColor: '#F1F5F9' }}>
-                        <div className="h-1 rounded-full" style={{ width: `${card.pct}%`, backgroundColor: card.color }} />
-                      </div>
+                      {card.pct !== null && (
+                        <div className="w-full h-1 rounded-full" style={{ backgroundColor: '#F1F5F9' }}>
+                          <div className="h-1 rounded-full" style={{ width: `${card.pct}%`, backgroundColor: card.color }} />
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -151,8 +149,8 @@ export default function ProductPage() {
                   </div>
                   <div className="space-y-2">
                     {[
-                      { title: 'Capture Your Full 401(k) Match', desc: 'You\'re leaving $1,440/year on the table' },
-                      { title: 'Max Your HSA Contribution', desc: 'Save ~$1,180 more in taxes this year' },
+                      { title: 'Review Your 401(k) Match', desc: 'See how your contribution compares to your employer match' },
+                      { title: 'Check Your HSA Contribution', desc: 'See this year\'s contribution limit and deadline' },
                     ].map((rec) => (
                       <div key={rec.title} className="flex items-center gap-3 px-3 py-2 rounded-lg" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0' }}>
                         <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#EBF4FF' }}>
@@ -209,7 +207,7 @@ export default function ProductPage() {
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#D99A36' }} />
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#5C9367' }} />
                 <div className="flex-1 mx-3 px-3 py-0.5 rounded text-xs text-center" style={{ backgroundColor: '#374151', color: '#9CA3AF' }}>
-                  app.aibenefitsagent.com/assistant
+                  app.aibenefitsagent.com
                 </div>
               </div>
               <div className="px-4 py-3 flex items-center gap-2" style={{ backgroundColor: '#245A89' }}>
@@ -228,23 +226,7 @@ export default function ProductPage() {
                     <Bot size={14} className="text-white" />
                   </div>
                   <div className="px-3 py-2 rounded-2xl rounded-tl-sm text-sm max-w-xs" style={{ backgroundColor: '#F5F8FC', color: '#1D2939', border: '1px solid #E2E8F0' }}>
-                    Based on your HDHP plan, you can contribute up to <strong>$4,150</strong>. You've contributed $1,200 so far — maxing it saves ~$1,180 in taxes.
-                  </div>
-                </div>
-                <div className="rounded-xl overflow-hidden border ml-9" style={{ borderColor: '#E2E8F0' }}>
-                  <div className="px-3 py-2 flex items-center gap-2" style={{ backgroundColor: '#EBF4FF' }}>
-                    <Wallet size={12} style={{ color: '#245A89' }} />
-                    <span className="text-xs font-semibold" style={{ color: '#245A89' }}>Your HSA Overview</span>
-                    <span className="ml-auto text-xs" style={{ color: '#94A3B8' }}>via Justworks</span>
-                  </div>
-                  <div className="px-3 py-2 grid grid-cols-2 gap-2" style={{ backgroundColor: '#FFFFFF' }}>
-                    <div><p className="text-xs" style={{ color: '#94A3B8' }}>2026 Limit</p><p className="text-sm font-bold" style={{ color: '#1D2939' }}>$4,150</p></div>
-                    <div><p className="text-xs" style={{ color: '#94A3B8' }}>Contributed</p><p className="text-sm font-bold" style={{ color: '#D99A36' }}>$1,200</p></div>
-                    <div><p className="text-xs" style={{ color: '#94A3B8' }}>Remaining</p><p className="text-sm font-bold" style={{ color: '#5C9367' }}>$2,950</p></div>
-                    <div><p className="text-xs" style={{ color: '#94A3B8' }}>Tax Savings</p><p className="text-sm font-bold" style={{ color: '#245A89' }}>~$1,180</p></div>
-                  </div>
-                  <div className="px-3 py-2" style={{ backgroundColor: '#EBF4FF' }}>
-                    <p className="text-xs" style={{ color: '#245A89' }}>💡 Maxing your HSA saves $0.40 in taxes for every $1 contributed. Your balance also grows tax-free.</p>
+                    Your plan is HSA-eligible. You can view this year's contribution limit and eligible expenses here.
                   </div>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-2 rounded-xl mt-2" style={{ border: '1.5px solid #E2E8F0' }}>
@@ -269,10 +251,10 @@ export default function ProductPage() {
               </div>
               <h2 className="text-4xl font-bold mb-4" style={{ color: '#1D2939' }}>HSA & FSA Optimization</h2>
               <p className="text-lg mb-6" style={{ color: '#667085' }}>
-                Most employees contribute too little to their HSA, don't invest it, and don't know what's eligible. Our AI reads your actual plan data and gives you personalized guidance to maximize every dollar.
+                Many employees aren't sure how much they can contribute to their HSA or which expenses are eligible. Our AI reads your actual plan data and explains your options in plain language.
               </p>
               <div className="grid grid-cols-2 gap-4">
-                {['Annual contribution limit alerts', 'Eligible expense lookup (IRS list)', 'HSA investment strategy guidance', 'Tax savings calculator', 'FSA deadline & rollover alerts', 'Dependent care FSA guidance', 'LPFSA vs HSA comparison', 'Receipt tracking reminders'].map(f => (
+                {['Annual contribution limit reminders', 'Eligible expense lookup (IRS list)', 'FSA deadline & rollover reminders', 'Dependent care FSA guidance', 'LPFSA vs HSA comparison', 'Receipt tracking reminders'].map(f => (
                   <div key={f} className="flex items-center gap-2 text-sm" style={{ color: '#4B5563' }}>
                     <CheckCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#5C9367' }} />
                     {f}
@@ -289,15 +271,7 @@ export default function ProductPage() {
               <div className="p-5 space-y-4" style={{ backgroundColor: '#FFFFFF' }}>
                 <div className="p-4 rounded-xl" style={{ backgroundColor: '#F5F8FC' }}>
                   <p className="text-xs font-semibold mb-2" style={{ color: '#94A3B8' }}>YOUR HSA SUMMARY (via Justworks)</p>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm"><span style={{ color: '#667085' }}>2026 Contribution Limit</span><span className="font-bold" style={{ color: '#1D2939' }}>$4,150</span></div>
-                    <div className="flex justify-between text-sm"><span style={{ color: '#667085' }}>Your Current Contribution</span><span className="font-bold" style={{ color: '#D99A36' }}>$1,200</span></div>
-                    <div className="flex justify-between text-sm"><span style={{ color: '#667085' }}>Remaining Opportunity</span><span className="font-bold" style={{ color: '#5C9367' }}>$2,950</span></div>
-                  </div>
-                </div>
-                <div className="p-4 rounded-xl border-l-4" style={{ backgroundColor: '#FFF8EC', borderColor: '#D99A36' }}>
-                  <p className="text-sm font-semibold mb-1" style={{ color: '#92400E' }}>💡 AI Recommendation</p>
-                  <p className="text-sm" style={{ color: '#78350F' }}>Maxing your HSA would save you ~$1,180 in federal taxes this year. Your HSA funds also grow tax-free — consider investing the balance above your 3-month emergency fund.</p>
+                  <p className="text-sm" style={{ color: '#667085' }}>Your plan is HSA-eligible. You can view this year's contribution limit and eligible expenses here.</p>
                 </div>
               </div>
             </div>
@@ -318,16 +292,11 @@ export default function ProductPage() {
               <div className="p-5 space-y-4" style={{ backgroundColor: '#FFFFFF' }}>
                 <div className="p-4 rounded-xl" style={{ backgroundColor: '#F5F8FC' }}>
                   <p className="text-xs font-semibold mb-2" style={{ color: '#94A3B8' }}>YOUR 401(k) SUMMARY (via Gusto)</p>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm"><span style={{ color: '#667085' }}>Your Contribution Rate</span><span className="font-bold" style={{ color: '#D99A36' }}>3%</span></div>
-                    <div className="flex justify-between text-sm"><span style={{ color: '#667085' }}>Employer Match (up to)</span><span className="font-bold" style={{ color: '#1D2939' }}>4%</span></div>
-                    <div className="flex justify-between text-sm"><span style={{ color: '#667085' }}>Match You're Missing</span><span className="font-bold" style={{ color: '#D9535F' }}>1% = $1,440/yr</span></div>
-                    <div className="flex justify-between text-sm"><span style={{ color: '#667085' }}>Vesting Status</span><span className="font-bold" style={{ color: '#5C9367' }}>60% vested</span></div>
-                  </div>
+                  <p className="text-sm" style={{ color: '#667085' }}>Your employer offers a match. Here's how your current contribution rate compares and where to update it in your HR platform.</p>
                 </div>
-                <div className="p-4 rounded-xl border-l-4" style={{ backgroundColor: '#FFF0F0', borderColor: '#D9535F' }}>
-                  <p className="text-sm font-semibold mb-1" style={{ color: '#991B1B' }}>⚠️ You're Leaving Free Money Behind</p>
-                  <p className="text-sm" style={{ color: '#7F1D1D' }}>Increasing your contribution from 3% to 4% costs you ~$55/paycheck but earns you $120 in employer match — a 118% instant return.</p>
+                <div className="p-4 rounded-xl border-l-4" style={{ backgroundColor: '#EBF4FF', borderColor: '#245A89' }}>
+                  <p className="text-sm font-semibold mb-1" style={{ color: '#1D4B75' }}>Employer Match Explained</p>
+                  <p className="text-sm" style={{ color: '#245A89' }}>Review your employer match details and vesting schedule in your HR platform.</p>
                 </div>
               </div>
             </div>
@@ -337,10 +306,10 @@ export default function ProductPage() {
               </div>
               <h2 className="text-4xl font-bold mb-4" style={{ color: '#1D2939' }}>401(k) & Retirement Guidance</h2>
               <p className="text-lg mb-6" style={{ color: '#667085' }}>
-                Most employees don't capture their full employer match — that's free money left on the table. Our AI reads your actual 401(k) data and tells you exactly what to do to maximize it.
+                Many employees aren't sure how their employer match works. Our AI reads your actual 401(k) plan information and explains your match and vesting schedule in plain language.
               </p>
               <div className="grid grid-cols-2 gap-4">
-                {['Employer match gap detection', 'Vesting schedule tracker', 'Contribution rate optimizer', 'Fund allocation guidance', 'Roth vs Traditional comparison', 'Annual limit alerts ($23,500)', 'Catch-up contribution reminders', 'Rollover guidance'].map(f => (
+                {['Employer match explained', 'Vesting schedule tracker', 'Contribution change reminders', 'Annual limit reminders', 'Catch-up contribution reminders', 'Rollover guidance'].map(f => (
                   <div key={f} className="flex items-center gap-2 text-sm" style={{ color: '#4B5563' }}>
                     <CheckCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#5C9367' }} />
                     {f}
@@ -391,7 +360,7 @@ export default function ProductPage() {
                 </div>
                 <div className="p-4 rounded-xl border-l-4" style={{ backgroundColor: '#FFF8EC', borderColor: '#D99A36' }}>
                   <p className="text-sm font-semibold mb-1" style={{ color: '#92400E' }}>⏰ Action Required Before Dec 31</p>
-                  <p className="text-sm" style={{ color: '#78350F' }}>You'll lose 4.5 PTO days at year end due to your company's 10-day carryover limit. That's ~$1,100 in lost compensation. You have 9 weeks left.</p>
+                  <p className="text-sm" style={{ color: '#78350F' }}>You have PTO days expiring at year end. Here's your carryover policy.</p>
                 </div>
               </div>
             </div>
@@ -399,56 +368,16 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* Health Insurance Module */}
+      {/* Open Enrollment Reminders */}
       <section className="py-20" style={{ backgroundColor: '#FFFFFF' }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="order-2 md:order-1 rounded-2xl border overflow-hidden shadow-lg" style={{ borderColor: '#E2E8F0' }}>
-              <div className="px-4 py-3 flex items-center gap-2" style={{ backgroundColor: '#245A89' }}>
-                <Bot className="w-5 h-5 text-white" />
-                <span className="text-white font-semibold text-sm">AI Benefits Agent</span>
-                <span className="ml-auto text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#5C9367', color: '#FFFFFF' }}>Open Enrollment</span>
-              </div>
-              <div className="p-5 space-y-3" style={{ backgroundColor: '#FFFFFF' }}>
-                <p className="text-sm font-semibold" style={{ color: '#1D2939' }}>PPO vs HDHP — Which is right for you?</p>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-xl border" style={{ borderColor: '#E2E8F0' }}>
-                    <p className="text-xs font-bold mb-2" style={{ color: '#245A89' }}>PPO Plan</p>
-                    <div className="space-y-1 text-xs" style={{ color: '#667085' }}>
-                      <p>Premium: $280/mo</p><p>Deductible: $500</p><p>OOP Max: $3,000</p><p>HSA eligible: ❌</p>
-                    </div>
-                  </div>
-                  <div className="p-3 rounded-xl border-2" style={{ borderColor: '#5C9367' }}>
-                    <p className="text-xs font-bold mb-2" style={{ color: '#5C9367' }}>HDHP + HSA ✓</p>
-                    <div className="space-y-1 text-xs" style={{ color: '#667085' }}>
-                      <p>Premium: $140/mo</p><p>Deductible: $1,500</p><p>OOP Max: $5,000</p><p>HSA eligible: ✅</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="p-3 rounded-xl" style={{ backgroundColor: '#F0F9F2' }}>
-                  <p className="text-xs font-semibold" style={{ color: '#166534' }}>🤖 AI Recommendation for You</p>
-                  <p className="text-xs mt-1" style={{ color: '#14532D' }}>Based on your low medical usage last year (2 visits), the HDHP saves you $1,680/year in premiums. Max your HSA and save an additional $1,180 in taxes. Net advantage: <strong>$2,860/year</strong> vs the PPO.</p>
-                </div>
-              </div>
-            </div>
-            <div className="order-1 md:order-2">
-              <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style={{ backgroundColor: '#FFF0F0' }}>
-                <Heart className="w-7 h-7" style={{ color: '#D9535F' }} />
-              </div>
-              <h2 className="text-4xl font-bold mb-4" style={{ color: '#1D2939' }}>Health Insurance Guidance</h2>
-              <p className="text-lg mb-6" style={{ color: '#667085' }}>
-                Open enrollment is one of the most important financial decisions you make each year — and most people just pick what they had before. Our AI analyzes your actual usage and helps you choose the right plan.
-              </p>
-              <div className="grid grid-cols-2 gap-4">
-                {['PPO vs HDHP comparison', 'Open enrollment decision guide', 'Coverage explained in plain English', 'Deductible & OOP tracker', 'In-network provider lookup', 'Prescription drug coverage check', 'Dependent coverage guidance', 'COBRA vs marketplace comparison'].map(f => (
-                  <div key={f} className="flex items-center gap-2 text-sm" style={{ color: '#4B5563' }}>
-                    <CheckCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#5C9367' }} />
-                    {f}
-                  </div>
-                ))}
-              </div>
-            </div>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: '#FFF0F0' }}>
+            <Heart className="w-7 h-7" style={{ color: '#D9535F' }} />
           </div>
+          <h2 className="text-4xl font-bold mb-4" style={{ color: '#1D2939' }}>Open Enrollment Reminders</h2>
+          <p className="text-lg" style={{ color: '#667085' }}>
+            Get reminders before your enrollment window closes and a plain-language summary of the plan options your employer offers.
+          </p>
         </div>
       </section>
 
@@ -466,12 +395,10 @@ export default function ProductPage() {
           </div>
           <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
-              { emoji: '⏰', title: 'PTO Expiration Alert', desc: 'You have 4.5 PTO days expiring Dec 31. That\'s ~$1,100 in lost compensation. Here\'s how to use them.', urgency: 'high' },
-              { emoji: '💰', title: '401(k) Match Gap', desc: 'You\'re contributing 3% but your employer matches up to 4%. You\'re leaving $1,440/year on the table.', urgency: 'high' },
-              { emoji: '🏥', title: 'Open Enrollment Opens', desc: 'Your open enrollment window opens in 14 days. Based on your usage, I recommend switching to the HDHP.', urgency: 'medium' },
-              { emoji: '💳', title: 'FSA Deadline Approaching', desc: 'Your FSA has $340 remaining with a use-it-or-lose-it deadline of Dec 31. Here are eligible expenses.', urgency: 'high' },
-              { emoji: '📈', title: 'HSA Investment Opportunity', desc: 'Your HSA balance ($3,200) exceeds your 3-month medical fund. Consider investing the excess for tax-free growth.', urgency: 'medium' },
-              { emoji: '🎯', title: 'Vesting Milestone', desc: 'You\'ll reach 75% vesting in your 401(k) employer match in 47 days. Consider your options before then.', urgency: 'low' },
+              { emoji: '⏰', title: 'PTO Expiration Reminder', desc: 'You have PTO days expiring at year end. Here\'s your carryover policy.', urgency: 'high' },
+              { emoji: '💳', title: 'FSA Deadline Reminder', desc: 'Your FSA has a year-end deadline. Here are the eligible expenses.', urgency: 'high' },
+              { emoji: '🎯', title: 'Vesting Milestone', desc: 'You\'re approaching a vesting milestone in your 401(k) employer match. Review your vesting schedule.', urgency: 'low' },
+              { emoji: '🏥', title: 'Open Enrollment Reminder', desc: 'Your open enrollment window is coming up. Review the plan options your employer offers.', urgency: 'medium' },
             ].map((alert, i) => (
               <div key={i} className="p-5 rounded-xl border" style={{
                 borderColor: alert.urgency === 'high' ? '#FCA5A5' : alert.urgency === 'medium' ? '#FCD34D' : '#E2E8F0',
@@ -504,6 +431,8 @@ export default function ProductPage() {
           </div>
         </div>
       </section>
+
+      <p className="text-xs text-center max-w-4xl mx-auto px-4 py-6" style={{ color: '#6B7280' }}>{DISCLAIMER}</p>
 
       <Footer />
     </div>

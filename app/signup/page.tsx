@@ -6,28 +6,53 @@ import { useState } from 'react';
 import { Mail, Building, Phone, User } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { LEGAL_NAME } from '../lib/siteConfig';
+
+const PHONE_ERROR = 'Enter a valid mobile number to receive texts.';
+const TERMS_ERROR = 'Please agree to the Terms & Conditions and Privacy Policy.';
+
+// Valid 10-digit US number after stripping non-digits; a leading 1 is allowed.
+function isValidUsPhone(value: string): boolean {
+  let digits = value.replace(/\D/g, '');
+  if (digits.length === 11 && digits.startsWith('1')) digits = digits.slice(1);
+  return digits.length === 10;
+}
 
 export default function SignupPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    company: '',
+    cityState: '',
     phone: '',
     message: ''
   });
   const [accountNotifications, setAccountNotifications] = useState(false);
   const [customerCare, setCustomerCare] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [termsError, setTermsError] = useState('');
+  const [phoneError, setPhoneError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const smsSelected = accountNotifications || customerCare;
+    const nextPhoneError = smsSelected && !isValidUsPhone(formData.phone) ? PHONE_ERROR : '';
+    const nextTermsError = !termsAccepted ? TERMS_ERROR : '';
+    setPhoneError(nextPhoneError);
+    setTermsError(nextTermsError);
+    if (nextPhoneError || nextTermsError) return;
+
     setIsSubmitting(true);
-    
+
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitStatus('success');
-      setFormData({ name: '', email: '', company: '', phone: '', message: '' });
+      setFormData({ name: '', email: '', cityState: '', phone: '', message: '' });
+      setAccountNotifications(false);
+      setCustomerCare(false);
+      setTermsAccepted(false);
     }, 1500);
   };
 
@@ -36,6 +61,7 @@ export default function SignupPage() {
       ...formData,
       [e.target.name]: e.target.value
     });
+    if (e.target.name === 'phone') setPhoneError('');
   };
 
   return (
@@ -50,7 +76,7 @@ export default function SignupPage() {
               Talk to Your AI Benefits Advisor — Free
             </h1>
             <p className="text-xl max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-              Tell us about your situation and our AI agent will deliver personalized, unbiased benefits education — no sales calls, no pressure, just honest answers.
+              Tell us about your situation and our AI agent will deliver personalized benefits education in clear, plain language.
             </p>
           </div>
         </div>
@@ -83,7 +109,7 @@ export default function SignupPage() {
               <div className="mb-8">
                 <h2 className="text-2xl font-bold mb-2" style={{ color: '#1F2937' }}>Connect with Your AI Benefits Agent</h2>
                 <p style={{ color: '#6B7280' }}>
-                  Fill out this form and our AI agent will provide you with unbiased, personalized benefits education — completely free. No salespeople will contact you.
+                  Fill out this form and our AI agent will provide you with personalized benefits education — completely free.
                 </p>
               </div>
 
@@ -136,7 +162,7 @@ export default function SignupPage() {
 
                 {/* Location Field */}
                 <div>
-                  <label htmlFor="company" className="block text-sm font-medium mb-2" style={{ color: '#1F2937' }}>
+                  <label htmlFor="cityState" className="block text-sm font-medium mb-2" style={{ color: '#1F2937' }}>
                     City / State *
                   </label>
                   <div className="relative">
@@ -145,10 +171,10 @@ export default function SignupPage() {
                     </div>
                     <input
                       type="text"
-                      id="company"
-                      name="company"
+                      id="cityState"
+                      name="cityState"
                       required
-                      value={formData.company}
+                      value={formData.cityState}
                       onChange={handleChange}
                       className="block w-full pl-10 pr-3 py-3 rounded-lg text-gray-900"
                       style={{ border: '1px solid #E5E7EB' }}
@@ -175,8 +201,12 @@ export default function SignupPage() {
                       className="block w-full pl-10 pr-3 py-3 rounded-lg text-gray-900"
                       style={{ border: '1px solid #E5E7EB' }}
                       placeholder="(555) 123-4567"
+                      aria-invalid={phoneError ? true : undefined}
                     />
                   </div>
+                  {phoneError && (
+                    <p role="alert" className="mt-2 text-sm" style={{ color: '#DC2626' }}>{phoneError}</p>
+                  )}
                 </div>
 
                 {/* Message Field */}
@@ -192,7 +222,7 @@ export default function SignupPage() {
                     onChange={handleChange}
                     className="block w-full px-3 py-3 rounded-lg text-gray-900"
                     style={{ border: '1px solid #E5E7EB' }}
-                    placeholder="Tell us about your benefits situation, coverage needs, or any questions you have..."
+                    placeholder="Tell us about your benefits questions..."
                   />
                 </div>
 
@@ -210,7 +240,10 @@ export default function SignupPage() {
                         style={{ accentColor: '#F59E0B' }}
                       />
                       <label htmlFor="sms-account-notifications" className="ml-3 text-sm leading-relaxed">
-                        By checking this box and submitting this form, you agree to receive transactional account notification text messages from AI Benefits Agent. I understand I may opt out of SMS communication by replying 'STOP'. Reply HELP or email support@aibenefitsagent.com for help. Message and Data rates may apply. Message frequency varies. Carriers are not liable for delayed or undelivered messages. Opting in to SMS is optional and not required to submit this form. All messages will be handled by AI Benefits Agent.
+                        By checking this box and submitting this form, you agree to receive transactional account notification text messages from AI Benefits Agent. I understand I may opt out of SMS communication by replying 'STOP'. Reply HELP or email support@aibenefitsagent.com for help. Message and Data rates may apply. Message frequency varies. Carriers are not liable for delayed or undelivered messages. Opting in to SMS is optional and not required to submit this form. All messages will be handled by {LEGAL_NAME}. View our{' '}
+                        <Link href="/sms-terms" className="underline" style={{ color: '#FFFFFF' }}>SMS Terms</Link>
+                        {' '}and{' '}
+                        <Link href="/privacy" className="underline" style={{ color: '#FFFFFF' }}>Privacy Policy</Link>.
                       </label>
                     </div>
                   </div>
@@ -227,7 +260,10 @@ export default function SignupPage() {
                         style={{ accentColor: '#F59E0B' }}
                       />
                       <label htmlFor="sms-customer-care" className="ml-3 text-sm leading-relaxed">
-                        By checking this box and submitting this form, you agree to receive <strong>customer care</strong> text messages from AI Benefits Agent. I understand I may opt out of SMS communication by replying 'STOP'. Reply HELP or email support@aibenefitsagent.com for help. Message and Data rates may apply. Message frequency varies. Carriers are not liable for delayed or undelivered messages. Opting in to SMS is optional and not required to submit this form. All messages will be handled by AI Benefits Agent.
+                        By checking this box and submitting this form, you agree to receive <strong>customer care</strong> text messages from AI Benefits Agent. I understand I may opt out of SMS communication by replying 'STOP'. Reply HELP or email support@aibenefitsagent.com for help. Message and Data rates may apply. Message frequency varies. Carriers are not liable for delayed or undelivered messages. Opting in to SMS is optional and not required to submit this form. All messages will be handled by {LEGAL_NAME}. View our{' '}
+                        <Link href="/sms-terms" className="underline" style={{ color: '#FFFFFF' }}>SMS Terms</Link>
+                        {' '}and{' '}
+                        <Link href="/privacy" className="underline" style={{ color: '#FFFFFF' }}>Privacy Policy</Link>.
                       </label>
                     </div>
                   </div>
@@ -238,6 +274,11 @@ export default function SignupPage() {
                       <input
                         type="checkbox"
                         id="terms-consent"
+                        checked={termsAccepted}
+                        onChange={(e) => {
+                          setTermsAccepted(e.target.checked);
+                          if (e.target.checked) setTermsError('');
+                        }}
                         className="mt-1 h-4 w-4 rounded flex-shrink-0"
                         style={{ accentColor: '#F59E0B' }}
                       />
@@ -253,6 +294,9 @@ export default function SignupPage() {
                         .
                       </label>
                     </div>
+                    {termsError && (
+                      <p role="alert" className="mt-2 text-sm" style={{ color: '#DC2626' }}>{termsError}</p>
+                    )}
                   </div>
                 </div>
 

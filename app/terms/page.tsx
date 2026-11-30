@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import SampleMessages from '../components/SampleMessages';
+import { LEGAL_NAME, ADDRESS_LINE1, ADDRESS_LINE2, ADDRESS_COUNTRY, PHONE, PHONE_TEL, SUPPORT_EMAIL, SITE_URL, NO_SHARING, DISCLAIMER } from '../lib/siteConfig';
 
 export default function TermsPage() {
   return (
@@ -45,8 +47,10 @@ export default function TermsPage() {
             <strong>Message &amp; Data Rates:</strong> Message and data rates may apply. Message frequency varies.
           </p>
           <p className="mb-6" style={{ color: '#6B7280' }}>
-            <strong>Privacy:</strong> No mobile information will be shared with or sold to third parties for marketing or promotional purposes. For full details, see our <Link href="/sms-terms" className="font-medium" style={{ color: '#2F6FA3' }}>SMS Terms &amp; Conditions</Link>.
+            <strong>Privacy:</strong> {NO_SHARING}
           </p>
+
+          <SampleMessages />
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>3. Account Registration and Security</h2>
 
@@ -92,7 +96,7 @@ export default function TermsPage() {
 
           <h3 className="text-xl font-semibold mt-6 mb-3" style={{ color: '#1F2937' }}>5.3 Message Rates and Frequency</h3>
           <p className="mb-6" style={{ color: '#6B7280' }}>
-            Message and data rates may apply. Message frequency varies based on your account activity and the program you have opted into. Carriers are not liable for delayed or undelivered messages. No mobile information will be shared with or sold to third parties for marketing or promotional purposes.
+            Message and data rates may apply. Message frequency varies based on your account activity and the program you have opted into. Carriers are not liable for delayed or undelivered messages. {NO_SHARING}
           </p>
 
           <h3 className="text-xl font-semibold mt-6 mb-3" style={{ color: '#1F2937' }}>5.4 Content Restrictions</h3>
@@ -141,9 +145,9 @@ export default function TermsPage() {
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>9. Disclaimers and Limitations of Liability</h2>
 
-          <h3 className="text-xl font-semibold mt-6 mb-3" style={{ color: '#1F2937' }}>9.1 Not Financial or Insurance Advice</h3>
+          <h3 className="text-xl font-semibold mt-6 mb-3" style={{ color: '#1F2937' }}>9.1 Educational Information Only</h3>
           <p className="mb-6" style={{ color: '#6B7280' }}>
-            The information provided by our AI agent is for educational purposes only and does not constitute financial, insurance, or legal advice. Always consult a licensed professional before making benefits or insurance decisions.
+            {DISCLAIMER}
           </p>
 
           <h3 className="text-xl font-semibold mt-6 mb-3" style={{ color: '#1F2937' }}>9.2 Service "As Is"</h3>
@@ -153,7 +157,7 @@ export default function TermsPage() {
 
           <h3 className="text-xl font-semibold mt-6 mb-3" style={{ color: '#1F2937' }}>9.3 Limitation of Liability</h3>
           <p className="mb-6" style={{ color: '#6B7280' }}>
-            TO THE MAXIMUM EXTENT PERMITTED BY LAW, AI BENEFITS AGENT SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES.
+            TO THE MAXIMUM EXTENT PERMITTED BY LAW, {LEGAL_NAME.toUpperCase()} SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES.
           </p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>10. Indemnification</h2>
@@ -238,9 +242,16 @@ export default function TermsPage() {
             If you have any questions about these Terms, please contact us:
           </p>
           <div className="rounded-lg p-6 mb-8" style={{ backgroundColor: '#F5F7FA', border: '1px solid #E5E7EB' }}>
+            <p className="mb-2" style={{ color: '#6B7280' }}><strong>{LEGAL_NAME}</strong></p>
+            <p className="mb-2" style={{ color: '#6B7280' }}>
+              {ADDRESS_LINE1}<br />
+              {ADDRESS_LINE2}<br />
+              {ADDRESS_COUNTRY}
+            </p>
+            <p className="mb-2" style={{ color: '#6B7280' }}><strong>Phone:</strong> <a href={`tel:${PHONE_TEL}`} className="font-medium" style={{ color: '#2F6FA3' }}>{PHONE}</a></p>
             <p className="mb-2" style={{ color: '#6B7280' }}><strong>Legal:</strong> <a href="mailto:legal@aibenefitsagent.com" className="font-medium" style={{ color: '#2F6FA3' }}>legal@aibenefitsagent.com</a></p>
-            <p className="mb-2" style={{ color: '#6B7280' }}><strong>Support:</strong> <a href="mailto:support@aibenefitsagent.com" className="font-medium" style={{ color: '#2F6FA3' }}>support@aibenefitsagent.com</a></p>
-            <p style={{ color: '#6B7280' }}><strong>Website:</strong> <a href="/" className="font-medium" style={{ color: '#2F6FA3' }}>https://aibenefitsagent.com</a></p>
+            <p className="mb-2" style={{ color: '#6B7280' }}><strong>Support:</strong> <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium" style={{ color: '#2F6FA3' }}>{SUPPORT_EMAIL}</a></p>
+            <p style={{ color: '#6B7280' }}><strong>Website:</strong> <a href="/" className="font-medium" style={{ color: '#2F6FA3' }}>{SITE_URL}</a></p>
           </div>
 
         </div>

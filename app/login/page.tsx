@@ -4,11 +4,20 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { SUPPORT_EMAIL } from '../lib/siteConfig';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  // Online account access is not live yet. Never store, log, or transmit the password.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setPassword('');
+    setSubmitted(true);
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center px-6 py-12" style={{ backgroundColor: '#FFFFFF' }}>
@@ -32,7 +41,7 @@ export default function LoginPage() {
         </div>
 
         <div className="rounded-2xl p-8" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0' }}>
-          <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-5" onSubmit={handleSubmit}>
             {/* Email */}
             <div>
               <label className="block text-sm font-medium mb-1.5" style={{ color: '#1D2939' }}>
@@ -104,6 +113,12 @@ export default function LoginPage() {
             >
               Sign In
             </button>
+
+            {submitted && (
+              <p role="status" className="text-sm text-center" style={{ color: '#667085' }}>
+                Online account access is coming soon. Contact {SUPPORT_EMAIL} for help.
+              </p>
+            )}
           </form>
 
           <div className="mt-6 pt-6" style={{ borderTop: '1px solid #F1F5F9' }}>

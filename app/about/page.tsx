@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Bot, ShieldCheck, Zap, DollarSign, Heart, Clock, BarChart3, ArrowRight, CheckCircle } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { DISCLAIMER } from '../lib/siteConfig';
 
 export default function AboutPage() {
   return (
@@ -32,10 +33,10 @@ export default function AboutPage() {
           <div>
             <h2 className="text-4xl font-bold mb-6" style={{ color: '#1F2937' }}>The Problem We're Solving</h2>
             <p className="text-lg mb-4" style={{ color: '#6B7280' }}>
-              Companies spend thousands of dollars per employee on benefits packages — health insurance, HSAs, 401(k) matching, PTO, dental, vision, life insurance. But most employees don't fully understand what they have, let alone how to maximize it.
+              Companies spend thousands of dollars per employee on benefits packages — HSAs, 401(k) matching, PTO, and open enrollment. But most employees don't fully understand what they have, let alone how to maximize it.
             </p>
             <p className="text-lg mb-4" style={{ color: '#6B7280' }}>
-              The average employee leaves <strong style={{ color: '#1F2937' }}>$1,800+ in benefits value on the table every year</strong>. Not because they don't care — but because benefits are genuinely confusing, and there's no one to ask at 10pm when you're trying to figure out if you should switch to the HDHP.
+              Benefits are genuinely confusing, and there's no one to ask at 10pm when you're trying to figure out if you should switch to the HDHP.
             </p>
             <p className="text-lg" style={{ color: '#6B7280' }}>
               HR platforms like Justworks, Gusto, and ADP are great at administering benefits. But they're not built to educate employees or give personalized guidance. That's the gap we fill.
@@ -85,9 +86,9 @@ export default function AboutPage() {
               <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: '#dcfce7' }}>
                 <ShieldCheck className="w-6 h-6" style={{ color: '#5E8F5E' }} />
               </div>
-              <h3 className="font-bold mb-2" style={{ color: '#1F2937' }}>100% Unbiased</h3>
+              <h3 className="font-bold mb-2" style={{ color: '#1F2937' }}>Plain-Language Answers</h3>
               <p className="text-sm" style={{ color: '#6B7280' }}>
-                We don't sell benefits. We don't earn commissions. We have zero financial incentive to push you toward any particular plan or provider. Our only job is to help you.
+                We explain your benefits in clear, everyday language so you can understand the options your employer already offers.
               </p>
             </div>
             <div className="p-6 rounded-2xl border bg-white" style={{ borderColor: '#E5E7EB' }}>
@@ -115,12 +116,10 @@ export default function AboutPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { icon: <DollarSign className="w-6 h-6" style={{ color: '#5E8F5E' }} />, bg: '#dcfce7', title: 'HSA & FSA', desc: 'Contribution limits, eligible expenses, investment strategy, tax savings, and deadline alerts.' },
-              { icon: <BarChart3 className="w-6 h-6" style={{ color: '#1F4E79' }} />, bg: '#DBEAFE', title: '401(k) & Retirement', desc: 'Employer match maximization, vesting schedules, contribution optimization, and fund guidance.' },
+              { icon: <DollarSign className="w-6 h-6" style={{ color: '#5E8F5E' }} />, bg: '#dcfce7', title: 'HSA & FSA', desc: 'Contribution limits, eligible expenses, and deadline reminders.' },
+              { icon: <BarChart3 className="w-6 h-6" style={{ color: '#1F4E79' }} />, bg: '#DBEAFE', title: '401(k) & Retirement', desc: 'Employer match explained, vesting schedules, and contribution change reminders.' },
               { icon: <Clock className="w-6 h-6" style={{ color: '#D97706' }} />, bg: '#FEF3C7', title: 'Time Off & PTO', desc: 'Real-time balances, accrual rates, expiration alerts, carryover limits, and FMLA guidance.' },
-              { icon: <Heart className="w-6 h-6" style={{ color: '#DC2626' }} />, bg: '#FEE2E2', title: 'Health Insurance', desc: 'PPO vs HDHP comparison, open enrollment guidance, coverage explanations, and deductible tracking.' },
-              { icon: <ShieldCheck className="w-6 h-6" style={{ color: '#7C3AED' }} />, bg: '#EDE9FE', title: 'Dental & Vision', desc: 'Coverage details, in-network providers, annual maximums, and when to use your benefits.' },
-              { icon: <Bot className="w-6 h-6" style={{ color: '#2F6FA3' }} />, bg: '#DBEAFE', title: 'Life & Disability', desc: 'Coverage amounts, beneficiary guidance, supplemental insurance decisions, and claims support.' },
+              { icon: <Heart className="w-6 h-6" style={{ color: '#DC2626' }} />, bg: '#FEE2E2', title: 'Open Enrollment', desc: 'Key dates and plan options explained in plain language' },
             ].map((item, i) => (
               <div key={i} className="text-center p-6 rounded-xl border bg-white hover:shadow-lg transition-all" style={{ borderColor: '#E5E7EB' }}>
                 <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: item.bg }}>
@@ -177,7 +176,7 @@ export default function AboutPage() {
             {[
               { emoji: '🎯', title: 'Personalized, Not Generic', desc: 'Your benefits are unique. Our AI reads your actual plan data and gives you advice specific to your situation.' },
               { emoji: '🔒', title: 'Privacy First', desc: 'We read your benefits data to help you. We never sell it, share it, or use it for anything else.' },
-              { emoji: '💚', title: 'Always Unbiased', desc: 'No commissions. No upsells. No salespeople. Just honest AI guidance that\'s 100% on your side.' },
+              { emoji: '💚', title: 'Built for Your Benefits', desc: 'Clear, plain-language answers about the benefits your employer already offers.' },
               { emoji: '⚡', title: 'Instant Answers', desc: 'Benefits questions shouldn\'t require a call to HR. Get answers in seconds, any time of day.' },
             ].map((v, i) => (
               <div key={i} className="text-center p-6 rounded-xl border" style={{ borderColor: '#E5E7EB' }}>
@@ -195,10 +194,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Bot className="w-16 h-16 text-white mx-auto mb-6" />
           <h2 className="text-4xl font-bold text-white mb-6">
-            Stop Leaving Benefits on the Table
+            Help Your Employees Use Their Benefits
           </h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.9)' }}>
-            Connect your HR platform and start getting personalized AI guidance on your HSA, 401(k), time off, health insurance, and more — in minutes.
+            Connect your HR platform and start getting personalized AI guidance on your HSA, 401(k), time off, and more — in minutes.
           </p>
           <div className="flex justify-center gap-4 flex-wrap">
             <Link
@@ -219,6 +218,8 @@ export default function AboutPage() {
           <p className="mt-4 text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>Works with Justworks, Gusto, ADP, Rippling, BambooHR, Workday & more</p>
         </div>
       </section>
+
+      <p className="text-xs text-center max-w-4xl mx-auto px-4 py-6" style={{ color: '#6B7280' }}>{DISCLAIMER}</p>
 
       <Footer />
     </div>
