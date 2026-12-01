@@ -1,5 +1,5 @@
 export const BRAND_NAME = "AI Benefits Agent";
-export const LEGAL_NAME = "AI Benefits Agent"; // single place to change if the registered name differs
+export const LEGAL_NAME = "Benefits Agent AI LLC"; // single place to change if the registered name differs
 export const ADDRESS_LINE1 = "1401 Pennsylvania Ave, Suite 105";
 export const ADDRESS_LINE2 = "Wilmington, Delaware 19806";
 export const ADDRESS_COUNTRY = "United States of America";
